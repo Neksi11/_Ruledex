@@ -1,0 +1,117 @@
+MCP Development Guidelines Server - Open Source File Structure
+================================================================
+
+📁 mcp-dev-guidelines/
+├── 📄 README.md                    # Main documentation (use read_for_repo.md content)
+├── 📄 LICENSE                      # MIT/Apache license
+├── 📄 .gitignore                   # Git ignore patterns
+├── 📄 main.py                      # Entry point
+├── 📄 config.yaml                  # Configuration
+├── 📄 requirements.txt             # Python dependencies
+├── 📄 pyproject.toml               # Python project metadata
+├── 📄 .env.example                 # Environment template
+├── 📄 Dockerfile                   # Container setup
+├── 📄 docker-compose.yml           # Multi-service deployment
+│
+├── 📁 src/                         # Source code
+│   ├── 📄 __init__.py
+│   ├── 📄 mcp_server.py            # Main MCP server implementation
+│   ├── 📄 ai_orchestrator.py      # AI integration
+│   ├── 📄 cache_manager.py        # Redis caching
+│   ├── 📄 context_builder.py      # Context management
+│   ├── 📄 rule_manager.py         # Rule processing
+│   ├── 📄 token_optimizer.py      # Performance optimization
+│   ├── 📄 vector_search.py        # Semantic search
+│   ├── 📄 validators.py           # Input validation
+│   └── 📁 utils/
+│       ├── 📄 __init__.py
+│       ├── 📄 config.py           # Configuration management
+│       └── 📄 document_loader.py  # Document handling
+│
+├── 📁 docs/                       # Documentation files
+│   ├── 📄 rules.md                # Professional coding rules
+│   ├── 📄 skills.md               # Development skills
+│   └── 📄 steering.md             # AI steering instructions
+│
+├── 📁 scripts/                    # Utility scripts
+│   ├── 📄 setup_database.py       # Database initialization
+│   ├── 📄 index_rules.py          # Rule indexing
+│   └── 📄 run_api.py              # API server launcher
+│
+├── 📁 tests/                      # Test suite
+│   ├── 📄 __init__.py
+│   ├── 📄 test_mcp_server.py      # Server tests
+│   ├── 📄 test_cache_manager.py   # Cache tests
+│   └── 📄 test_ai_orchestrator.py # AI tests
+│
+└── 📁 examples/                   # Usage examples
+    ├── 📄 claude_desktop_config.json  # MCP client config
+    ├── 📄 basic_usage.py              # Python usage example
+    └── 📄 docker_setup.md             # Docker deployment guide
+
+TOTAL FILES: ~25 essential files
+ESTIMATED SIZE: ~2-5 MB (without dependencies)
+
+================================================================
+FILES TO EXCLUDE FROM OPEN SOURCE:
+================================================================
+
+❌ .env                            # Contains actual secrets
+❌ .vscode/                        # IDE settings
+❌ .pytest_cache/                  # Test cache
+❌ src/__pycache__/                # Python cache
+❌ logs/                           # Runtime logs
+❌ feedback/                       # Usage analytics
+❌ Documentation/                  # Internal docs
+❌ smithery.yaml                   # Internal tooling
+❌ Procfile                        # Heroku-specific
+❌ runtime.txt                     # Heroku-specific
+❌ .gitlab-ci.yml                  # GitLab CI
+❌ src/api.py                      # Internal API endpoints
+❌ src/auth.py                     # Proprietary auth
+❌ src/audit_logger.py             # Internal logging
+❌ src/database_logger.py          # Internal logging
+❌ src/security_middleware.py      # Internal security
+❌ src/sentry_config.py            # Internal monitoring
+❌ scripts/analyze_feedback.py     # Internal analytics
+❌ scripts/build_compressed_cache.py # Internal optimization
+❌ scripts/generate_additional_rules.py # Internal content
+❌ scripts/manage_rules.py         # Internal management
+❌ scripts/token_optimizer_report.py # Internal reporting
+
+================================================================
+PRIORITY ORDER FOR CREATION:
+================================================================
+
+🔥 CRITICAL (Must have):
+1. README.md
+2. main.py
+3. config.yaml
+4. requirements.txt
+5. src/mcp_server.py
+6. src/utils/config.py
+7. src/utils/document_loader.py
+8. docs/rules.md
+9. docs/skills.md
+10. docs/steering.md
+
+⚡ HIGH (Should have):
+11. .env.example
+12. Dockerfile
+13. docker-compose.yml
+14. LICENSE
+15. .gitignore
+16. src/ai_orchestrator.py
+17. src/cache_manager.py
+
+📋 MEDIUM (Nice to have):
+18. pyproject.toml
+19. scripts/setup_database.py
+20. scripts/index_rules.py
+21. tests/test_mcp_server.py
+22. examples/claude_desktop_config.json
+
+🎯 LOW (Optional):
+23. src/vector_search.py
+24. src/context_builder.py
+25. Additional test files

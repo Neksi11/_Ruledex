@@ -1,0 +1,60 @@
+# MCP Development Guidelines Server Configuration
+
+server:
+  name: "MCP Development Guidelines Server"
+  version: "1.0.0"
+  description: "AI-powered development guidance via Model Context Protocol"
+
+# Documentation paths
+documentation:
+  rules_path: "docs/rules.md"
+  skills_path: "docs/skills.md"
+  steering_path: "docs/steering.md"
+
+# AI orchestrator configuration
+ai_orchestrator:
+  provider: "anthropic"  # "anthropic" or "openrouter"
+  model: "claude-3-haiku-20240307"
+  max_tokens: 4000
+  temperature: 0.7
+  timeout: 30
+
+# Vector search configuration (optional)
+vector_search:
+  enabled: false  # Set to true if using Pinecone
+  index_name: "mcp-guidelines"
+  dimension: 768
+  top_k: 10
+  min_score: 0.7
+
+# Cache configuration (optional)
+cache:
+  enabled: false  # Set to true if using Redis
+  default_ttl: 3600  # 1 hour
+  max_size: 1000
+
+# Performance settings
+performance:
+  target_response_time_ms: 500
+  max_tokens: 200000
+  min_rules: 3
+  max_rules: 10
+
+# Available MCP tools
+tools:
+  - name: "get_coding_rules"
+    description: "Get professional coding rules and standards for writing production-quality code"
+
+  - name: "get_development_skills"
+    description: "Get development skills, best practices, and professional techniques"
+
+  - name: "get_steering_instructions"
+    description: "Get AI agent steering instructions for context-aware development"
+
+  - name: "get_custom_guidance"
+    description: "Get AI-curated guidance tailored to your specific development context or question"
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
