@@ -1,3 +1,5 @@
+[![MseeP.ai Security Assessment Badge](https://mseep.net/pr/neksi11-ruledex-badge.png)](https://mseep.ai/app/neksi11-ruledex)
+
 # MCP Framework - AI-Powered Coding Assistant
 
 **🎉 100% COMPLETE | PRODUCTION READY | BETA READY 🎉**
